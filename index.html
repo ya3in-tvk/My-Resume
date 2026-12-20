@@ -1,483 +1,475 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>رزومه | سیدیاسین توکلی</title>
     <!-- فونت وزیرمتن برای ظاهر مدرن و خوانا -->
-    <link
-      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
-      rel="stylesheet"
-      type="text/css"
-    />
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <!-- آیکون‌های FontAwesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-      :root {
-        --primary: #1e293b; /* سرمه‌ای تیره */
-        --accent: #2563eb; /* آبی مهندسی */
-        --bg-body: #f1f5f9;
-        --bg-card: #ffffff;
-        --text-main: #334155;
-        --text-muted: #64748b;
-        --border-color: #e2e8f0;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: "Vazirmatn", sans-serif;
-      }
-
-      body {
-        background-color: var(--bg-body);
-        color: var(--text-main);
-        line-height: 1.6;
-        padding: 20px;
-      }
-
-      /* نوار دکمه دانلود PDF */
-      .action-bar {
-        max-width: 850px;
-        margin: 0 auto 15px auto;
-        display: flex;
-        justify-content: flex-end;
-      }
-
-      .btn-pdf {
-        background-color: var(--accent);
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 14px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
-        transition: background 0.2s;
-      }
-
-      .btn-pdf:hover {
-        background-color: #1d4ed8;
-      }
-
-      /* کانتینر اصلی رزومه (ابعاد استاندارد A4) */
-      .resume-container {
-        max-width: 850px;
-        margin: 0 auto;
-        background: var(--bg-card);
-        border-radius: 12px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: 34% 66%;
-      }
-
-      /* ستون سمت راست (سایدبار تیره) */
-      .sidebar {
-        background-color: var(--primary);
-        color: white;
-        padding: 35px 25px;
-      }
-
-      .profile-photo-container {
-        text-align: center;
-        margin-bottom: 20px;
-      }
-
-      .profile-photo {
-        width: 135px;
-        height: 135px;
-        border-radius: 50%;
-        object-fit: cover;
-        object-position: center top;
-        border: 4px solid rgba(255, 255, 255, 0.25);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      }
-
-      .sidebar h1 {
-        font-size: 20px;
-        text-align: center;
-        margin-bottom: 5px;
-        font-weight: 700;
-      }
-
-      .sidebar .subtitle {
-        font-size: 13px;
-        text-align: center;
-        color: #93c5fd;
-        margin-bottom: 25px;
-        display: block;
-      }
-
-      .side-section {
-        margin-bottom: 25px;
-      }
-
-      .side-section h3 {
-        font-size: 14px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        padding-bottom: 6px;
-        margin-bottom: 12px;
-        color: #e2e8f0;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .contact-list {
-        list-style: none;
-        font-size: 12px;
-      }
-
-      .contact-list li {
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #cbd5e1;
-      }
-
-      .contact-list a {
-        color: #cbd5e1;
-        text-decoration: none;
-        transition: color 0.2s;
-        word-break: break-all;
-      }
-
-      .contact-list a:hover {
-        color: #60a5fa;
-      }
-
-      .contact-list i {
-        color: #60a5fa;
-        width: 16px;
-        text-align: center;
-        flex-shrink: 0;
-      }
-
-      .ltr {
-        direction: ltr;
-        display: inline-block;
-      }
-
-      /* مهارت‌ها و ستاره‌ها */
-      .skill-item {
-        margin-bottom: 12px;
-        font-size: 13px;
-      }
-
-      .skill-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 2px;
-      }
-
-      .stars {
-        color: #fbbf24;
-        font-size: 11px;
-        letter-spacing: 1px;
-      }
-
-      .stars .empty {
-        color: rgba(255, 255, 255, 0.2);
-      }
-
-      .learning-badge {
-        background-color: rgba(59, 130, 246, 0.25);
-        color: #93c5fd;
-        font-size: 10.5px;
-        padding: 2px 8px;
-        border-radius: 12px;
-        border: 1px solid rgba(147, 197, 253, 0.3);
-      }
-
-      /* ستون سمت چپ (محتوای اصلی) */
-      .main-content {
-        padding: 35px 30px;
-      }
-
-      .main-section {
-        margin-bottom: 28px;
-      }
-
-      .main-section h2 {
-        font-size: 16px;
-        color: var(--primary);
-        border-bottom: 2px solid var(--accent);
-        padding-bottom: 6px;
-        margin-bottom: 15px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .main-section h2 i {
-        color: var(--accent);
-      }
-
-      .timeline-item {
-        position: relative;
-        padding-right: 18px;
-        margin-bottom: 16px;
-        border-right: 2px solid var(--border-color);
-      }
-
-      .timeline-item::before {
-        content: "";
-        position: absolute;
-        right: -6px;
-        top: 6px;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: var(--accent);
-      }
-
-      .timeline-title {
-        font-weight: 700;
-        font-size: 14px;
-        color: var(--primary);
-      }
-
-      .timeline-subtitle {
-        font-size: 12.5px;
-        color: var(--text-muted);
-        margin-top: 2px;
-      }
-
-      .tech-tag {
-        display: inline-block;
-        background-color: #eff6ff;
-        color: var(--accent);
-        font-size: 11px;
-        font-weight: 600;
-        padding: 1px 8px;
-        border-radius: 6px;
-        margin-top: 6px;
-        border: 1px solid #bfdbfe;
-        direction: ltr;
-      }
-
-      /* تنظیمات مخصوص خروجی PDF و پرینت */
-      @media print {
-        body {
-          background: none;
-          padding: 0;
+        :root {
+            --primary: #1e293b;      /* سرمه‌ای تیره */
+            --accent: #2563eb;       /* آبی مهندسی */
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
         }
-        .action-bar {
-          display: none !important;
-        }
-        .resume-container {
-          box-shadow: none;
-          border-radius: 0;
-          max-width: 100%;
-          width: 210mm;
-          min-height: 297mm;
-        }
-        /* حفظ رنگ‌ها در خروجی PDF */
+
         * {
-          -webkit-print-color-adjust: exact !important;
-          print-color-adjust: exact !important;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
         }
-      }
 
-      /* واکنش‌گرایی برای موبایل */
-      @media (max-width: 700px) {
-        .resume-container {
-          grid-template-columns: 1fr;
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
         }
-      }
+
+        /* نوار دکمه دانلود PDF */
+        .action-bar {
+            max-width: 850px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-pdf {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-pdf:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* کانتینر اصلی رزومه (ابعاد استاندارد A4) */
+        .resume-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 34% 66%;
+        }
+
+        /* ستون سمت راست (سایدبار تیره) */
+        .sidebar {
+            background-color: var(--primary);
+            color: white;
+            padding: 35px 25px;
+        }
+
+        .profile-photo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .sidebar h1 {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .sidebar .subtitle {
+            font-size: 13px;
+            text-align: center;
+            color: #93c5fd;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .side-section {
+            margin-bottom: 25px;
+        }
+
+        .side-section h3 {
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-list {
+            list-style: none;
+            font-size: 12px;
+        }
+
+        .contact-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e1;
+        }
+
+        .contact-list a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+            word-break: break-all;
+        }
+
+        .contact-list a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-list i {
+            color: #60a5fa;
+            width: 16px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .ltr {
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* مهارت‌ها و ستاره‌ها */
+        .skill-item {
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .stars .empty {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .learning-badge {
+            background-color: rgba(59, 130, 246, 0.25);
+            color: #93c5fd;
+            font-size: 10.5px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+        }
+
+        /* ستون سمت چپ (محتوای اصلی) */
+        .main-content {
+            padding: 35px 30px;
+        }
+
+        .main-section {
+            margin-bottom: 28px;
+        }
+
+        .main-section h2 {
+            font-size: 16px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-section h2 i {
+            color: var(--accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-right: 18px;
+            margin-bottom: 16px;
+            border-right: 2px solid var(--border-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .timeline-subtitle {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 8px;
+            border-radius: 6px;
+            margin-top: 6px;
+            border: 1px solid #bfdbfe;
+            direction: ltr;
+        }
+
+        /* تنظیمات مخصوص خروجی PDF و پرینت */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .action-bar {
+                display: none !important;
+            }
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+                width: 210mm;
+                min-height: 297mm;
+            }
+            /* حفظ رنگ‌ها در خروجی PDF */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* واکنش‌گرایی برای موبایل */
+        @media (max-width: 700px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
-  </head>
-  <body>
+</head>
+<body>
+
     <div class="action-bar">
-      <button class="btn-pdf" onclick="window.print()">
-        <i class="fa-solid fa-file-pdf"></i>
-        ذخیره به عنوان PDF
-      </button>
+        <button class="btn-pdf" onclick="window.print()">
+            <i class="fa-solid fa-file-pdf"></i>
+            ذخیره به عنوان PDF
+        </button>
     </div>
 
     <div class="resume-container">
-      <!-- ستون راست (سایدبار) -->
-      <aside class="sidebar">
-        <div class="profile-photo-container">
-          <img src="16118.jpg" alt="سیدیاسین توکلی" class="profile-photo" />
-        </div>
-
-        <h1>سیدیاسین توکلی</h1>
-        <span class="subtitle">دانشجوی مهندسی کامپیوتر</span>
-
-        <div class="side-section">
-          <h3><i class="fa-solid fa-address-card"></i> اطلاعات فردی و تماس</h3>
-          <ul class="contact-list">
-            <li>
-              <i class="fa-solid fa-cake-candles"></i>
-              <span>متولد ۲ خرداد ۱۳۸۶</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-phone"></i>
-              <a href="tel:+989301013374" class="ltr">+98 930 101 3374</a>
-            </li>
-            <li>
-              <i class="fa-solid fa-envelope"></i>
-              <a href="mailto:Ytavakoli2386@gmail.com" class="ltr"
-                >Ytavakoli2386@gmail.com</a
-              >
-            </li>
-            <li>
-              <i class="fa-brands fa-linkedin"></i>
-              <a
-                href="https://www.linkedin.com/in/s-yasin-tavakoli"
-                target="_blank"
-                class="ltr"
-                >linkedin.com/in/s-yasin-tavakoli</a
-              >
-            </li>
-          </ul>
-        </div>
-
-        <div class="side-section">
-          <h3><i class="fa-solid fa-code"></i> مهارت‌های برنامه‌نویسی</h3>
-
-          <div class="skill-item">
-            <div class="skill-header">
-              <span class="ltr">C++</span>
-              <div class="stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
+        <!-- ستون راست (سایدبار) -->
+        <aside class="sidebar">
+            <div class="profile-photo-container">
+                <img src="16118.jpg" alt="سیدیاسین توکلی" class="profile-photo">
             </div>
-          </div>
 
-          <div class="skill-item">
-            <div class="skill-header">
-              <span class="ltr">C</span>
-              <div class="stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-regular fa-star empty"></i>
-              </div>
+            <h1>سیدیاسین توکلی</h1>
+            <span class="subtitle">دانشجوی مهندسی کامپیوتر</span>
+
+            <div class="side-section">
+                <h3><i class="fa-solid fa-address-card"></i> اطلاعات فردی و تماس</h3>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-solid fa-cake-candles"></i>
+                        <span>متولد ۲ خرداد ۱۳۸۶</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+989301013374" class="ltr">+98 930 101 3374</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:Ytavakoli2386@gmail.com" class="ltr">Ytavakoli2386@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/s-yasin-tavakoli" target="_blank" class="ltr">linkedin.com/in/s-yasin-tavakoli</a>
+                    </li>
+                </ul>
             </div>
-          </div>
 
-          <div class="skill-item">
-            <div class="skill-header">
-              <span class="ltr">Python</span>
-              <div class="stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-regular fa-star empty"></i>
-              </div>
+            <div class="side-section">
+                <h3><i class="fa-solid fa-code"></i> مهارت‌های برنامه‌نویسی</h3>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">C++</span>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">C</span>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star empty"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">Python</span>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star empty"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">C#</span>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star empty"></i>
+                            <i class="fa-regular fa-star empty"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">Vibe Coding</span>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star empty"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
 
-          <div class="skill-item">
-            <div class="skill-header">
-              <span class="ltr">C#</span>
-              <div class="stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-regular fa-star empty"></i>
-                <i class="fa-regular fa-star empty"></i>
-              </div>
+            <div class="side-section">
+                <h3><i class="fa-solid fa-brain"></i> حوزه‌های هوش مصنوعی</h3>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">Machine Learning (ML)</span>
+                        <span class="learning-badge">در حال یادگیری</span>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="ltr">Deep Learning (DL)</span>
+                        <span class="learning-badge">در حال یادگیری</span>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
+        </aside>
 
-        <div class="side-section">
-          <h3><i class="fa-solid fa-brain"></i> حوزه‌های هوش مصنوعی</h3>
-          <div class="skill-item">
-            <div class="skill-header">
-              <span class="ltr">Machine Learning (ML)</span>
-              <span class="learning-badge">در حال یادگیری</span>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-header">
-              <span class="ltr">Deep Learning (DL)</span>
-              <span class="learning-badge">در حال یادگیری</span>
-            </div>
-          </div>
-        </div>
-      </aside>
+        <!-- ستون چپ (محتوای اصلی) -->
+        <main class="main-content">
+            <section class="main-section">
+                <h2><i class="fa-solid fa-user-tie"></i> درباره من</h2>
+                <p style="font-size: 13.5px; text-align: justify;">
+                    دانشجوی مهندسی کامپیوتر دانشگاه شاهد، علاقه‌مند به الگوریتم، توسعه نرم‌افزار و هوش مصنوعی. فعال در حوزه‌های کارآفرینی، ارتباط با صنعت و اجرای رویدادهای علمی و دانشجویی. همیشه مشتاق یادگیری تکنولوژی‌های جدید و مشارکت در پروژه‌های تیمی چالش‌برانگیز هستم.
+                </p>
+            </section>
 
-      <!-- ستون چپ (محتوای اصلی) -->
-      <main class="main-content">
-        <section class="main-section">
-          <h2><i class="fa-solid fa-user-tie"></i> درباره من</h2>
-          <p style="font-size: 13.5px; text-align: justify">
-            دانشجوی مهندسی کامپیوتر دانشگاه شاهد، علاقه‌مند به الگوریتم، توسعه
-            نرم‌افزار و هوش مصنوعی. فعال در حوزه‌های کارآفرینی، ارتباط با صنعت و
-            اجرای رویدادهای علمی و دانشجویی. همیشه مشتاق یادگیری تکنولوژی‌های
-            جدید و مشارکت در پروژه‌های تیمی چالش‌برانگیز هستم.
-          </p>
-        </section>
+            <section class="main-section">
+                <h2><i class="fa-solid fa-graduation-cap"></i> سوابق تحصیلی</h2>
+                <div class="timeline-item">
+                    <div class="timeline-title">کارشناسی مهندسی کامپیوتر</div>
+                    <div class="timeline-subtitle">دانشگاه شاهد | ورودی ۱۴۰۴</div>
+                </div>
+            </section>
 
-        <section class="main-section">
-          <h2><i class="fa-solid fa-graduation-cap"></i> سوابق تحصیلی</h2>
-          <div class="timeline-item">
-            <div class="timeline-title">کارشناسی مهندسی کامپیوتر</div>
-            <div class="timeline-subtitle">دانشگاه شاهد | ورودی ۱۴۰۴</div>
-          </div>
-        </section>
+            <section class="main-section">
+                <h2><i class="fa-solid fa-briefcase"></i> سوابق اجرایی و فعالیت‌ها</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-title">عضو شورای مرکزی کانون کارآفرینی</div>
+                    <div class="timeline-subtitle">دانشگاه شاهد</div>
+                </div>
 
-        <section class="main-section">
-          <h2>
-            <i class="fa-solid fa-briefcase"></i> سوابق اجرایی و فعالیت‌ها
-          </h2>
+                <div class="timeline-item">
+                    <div class="timeline-title">عضو حلقه نوآوران (زیرمجموعه ارتباط با صنعت)</div>
+                    <div class="timeline-subtitle">دانشگاه شاهد</div>
+                </div>
 
-          <div class="timeline-item">
-            <div class="timeline-title">عضو شورای مرکزی کانون کارآفرینی</div>
-            <div class="timeline-subtitle">دانشگاه شاهد</div>
-          </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">همکاری با کنگره برق</div>
+                    <div class="timeline-subtitle">کادر اجرایی و هماهنگی</div>
+                </div>
 
-          <div class="timeline-item">
-            <div class="timeline-title">
-              عضو حلقه نوآوران (زیرمجموعه ارتباط با صنعت)
-            </div>
-            <div class="timeline-subtitle">دانشگاه شاهد</div>
-          </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">همکاری در برگزاری رویداد M2P</div>
+                    <div class="timeline-subtitle">دانشگاه شاهد</div>
+                </div>
+            </section>
 
-          <div class="timeline-item">
-            <div class="timeline-title">همکاری با کنگره برق</div>
-            <div class="timeline-subtitle">کادر اجرایی و هماهنگی</div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-title">همکاری در برگزاری رویداد M2P</div>
-            <div class="timeline-subtitle">دانشگاه شاهد</div>
-          </div>
-        </section>
-
-        <section class="main-section">
-          <h2><i class="fa-solid fa-layer-group"></i> پروژه‌ها</h2>
-          <div class="timeline-item">
-            <div class="timeline-title">سیستم شبیه‌ساز رزرو بلیط اتوبوس</div>
-            <div class="timeline-subtitle">
-              پیاده‌سازی کامل منطق رزرو، مدیریت صندلی‌ها و ثبت اطلاعات مسافرین.
-            </div>
-            <span class="tech-tag">C++</span>
-          </div>
-        </section>
-      </main>
+            <section class="main-section">
+                <h2><i class="fa-solid fa-layer-group"></i> پروژه‌ها</h2>
+                <div class="timeline-item">
+                    <div class="timeline-title">سیستم شبیه‌ساز رزرو بلیط اتوبوس</div>
+                    <div class="timeline-subtitle">پیاده‌سازی کامل منطق رزرو، مدیریت صندلی‌ها و ثبت اطلاعات مسافرین.</div>
+                    <span class="tech-tag">C++</span>
+                </div>
+            </section>
+        </main>
     </div>
-  </body>
+
+</body>
 </html>
